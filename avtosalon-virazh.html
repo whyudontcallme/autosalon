@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вираж — спорткары, премиальные автомобили и сервис</title>
+<meta name="description" content="Демонстрационный сайт вымышленного автосалона">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0f1218; --studio:#eceef2; --white:#fff; --cobalt:#1c47d8; --cobalt-deep:#102a83;
+  --beam:#ffd95a; --ink:#141821; --steel:#575f70; --line:rgba(20,24,33,.15);
+  --display:"Sofia Sans Extra Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(18px,4.5vw,76px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{background:var(--studio);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+img.failed{opacity:0}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--beam);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;text-transform:uppercase}
+h2{font-size:clamp(46px,6.4vw,104px);min-width:0;max-width:100%}
+h3{overflow-wrap:break-word;min-width:0}
+h3{font-size:clamp(28px,2.6vw,40px);line-height:1}
+section{padding:clamp(72px,9vw,136px) var(--pad)}
+.ph{position:relative;overflow:hidden;background:linear-gradient(140deg,#4a5264,#1c212d 60%,#10131a)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 56px;flex-wrap:wrap;margin-bottom:48px}
+.head p{max-width:46ch;color:var(--steel)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1px solid currentColor;border-radius:4px;font-weight:700;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn-main:hover{background:var(--cobalt-deep);border-color:var(--cobalt-deep)}
+.btn-light:hover{background:#fff;border-color:#fff;color:var(--ink)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad);color:#fff;transition:background .3s,padding .3s}
+header.solid{background:rgba(15,18,24,.97);padding-block:9px}
+.logo{font:italic 800 38px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+nav{display:flex;gap:34px;font-size:15px;font-weight:500}
+nav a{padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--beam)}
+header .btn{min-height:42px;padding:0 20px}
+.burger{display:none;width:44px;height:44px;position:relative;z-index:2}
+.burger span{position:absolute;left:9px;right:9px;height:2px;background:#fff;transition:.3s}
+.burger span:first-child{top:16px}.burger span:last-child{top:26px}
+.menu-open .burger span:first-child{top:21px;transform:rotate(45deg)}
+.menu-open .burger span:last-child{top:21px;transform:rotate(-45deg)}
+
+/* первый экран */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--night);isolation:isolate;padding-top:100px}
+.hero>.ph{position:absolute;inset:0;z-index:-3}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle 460px at var(--mx,68%) var(--my,42%),rgba(9,11,16,.04),rgba(9,11,16,.5) 55%,rgba(9,11,16,.84) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(9,11,16,.5),transparent 30%,transparent 45%,rgba(9,11,16,.85))}
+.lamp{position:absolute;inset:0;background:#07090d;z-index:-1;pointer-events:none;opacity:0;animation:ignite 1.9s .15s linear both}
+@keyframes ignite{0%,18%{opacity:.97}20%{opacity:.35}24%{opacity:.95}36%{opacity:.93}39%{opacity:.2}44%{opacity:.8}100%{opacity:0}}
+.hero-text{padding:0 var(--pad) clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(54px,9.6vw,168px);line-height:.88;max-width:11em}
+.hero-text p{margin-top:20px;font-size:clamp(17px,1.6vw,21px);max-width:48ch;color:#dde1ea}
+.paths{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.22)}
+.paths a{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:24px var(--pad);background:rgba(12,15,21,.74);transition:background .3s}
+.paths a+a{background:var(--cobalt)}
+.paths a:hover{background:#262d3d}.paths a+a:hover{background:var(--cobalt-deep)}
+.paths b{display:block;font:800 clamp(32px,3.2vw,50px)/1 var(--display);text-transform:uppercase}
+.paths small{font-size:14px;color:#cfd6e6}
+.paths i{font-style:normal;font-weight:700;font-size:15px;border-bottom:2px solid var(--beam);padding-bottom:3px}
+
+/* каталог */
+.filters{display:flex;gap:16px 32px;align-items:center;flex-wrap:wrap;padding:16px 20px;background:var(--white);border-radius:6px;margin-bottom:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:42px;padding:0 17px;border-radius:4px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.range{flex:1;min-width:220px}
+.range label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--steel)}
+.range b{color:var(--ink);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--cobalt);height:28px;cursor:pointer}
+.filters select{height:42px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.count{margin-bottom:18px;color:var(--steel);font-size:15px}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.car{background:var(--white);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.car .ph{aspect-ratio:3/2;cursor:pointer;display:block;width:100%}
+.car .ph img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.car .ph:hover img{transform:scale(1.045)}
+.car-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.car h3{font-size:34px}
+.meta{font-size:14px;color:var(--steel);margin-top:6px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;border-block:1px solid var(--line);list-style:none}
+.specs li{padding:10px 0;font-size:12px;color:var(--steel)}
+.specs b{display:block;font:800 28px/1.05 var(--display);color:var(--ink)}
+.price{font-size:23px;font-weight:700;margin-bottom:16px}
+.car-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.cmp{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;min-height:44px}
+.cmp input{width:18px;height:18px;accent-color:var(--cobalt)}
+.empty{grid-column:1/-1;padding:56px 24px;background:#fff;border-radius:6px;text-align:center}
+.empty p{margin-bottom:18px}
+.cmpbar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,160%);visibility:hidden;z-index:40;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:12px 14px 12px 20px;background:var(--night);color:#fff;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .35s,visibility .35s;font-size:14px}
+.cmpbar.show{transform:translate(-50%,0);visibility:visible}
+.cmpbar .btn{min-height:42px;padding:0 16px}
+
+dialog{margin:auto;width:min(960px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:8px;padding:0;color:var(--ink);background:#fff;overflow:auto}
+dialog::backdrop{background:rgba(8,10,15,.8)}
+.close{position:sticky;top:10px;float:right;margin:10px 10px -60px 0;z-index:3;min-height:42px;padding:0 16px;border-radius:4px;background:var(--night);color:#fff;font-weight:600;font-size:14px}
+#carDlg .ph{aspect-ratio:2/1}
+.dlg-body{padding:26px clamp(18px,3.5vw,38px) 34px}
+.dlg-body h3{font-size:clamp(38px,4vw,56px)}
+.dl{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin:20px 0}
+.dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dl dt{color:var(--steel)}.dl dd{font-weight:600;text-align:right}
+.dlg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.table-wrap{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+th,td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font:800 27px/1 var(--display);text-transform:uppercase}
+tbody th{font-weight:400;color:var(--steel)}
+td.best{font-weight:700;color:var(--cobalt)}
+
+/* сервис */
+.service{background:var(--cobalt-deep);color:#fff;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:34px 34px}
+.service .head p{color:#c3cdf2}
+.shop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.9fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.klass{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.klass span{font-size:14px;color:#c3cdf2;margin-right:8px}
+.service .chips button{border-color:rgba(255,255,255,.35)}
+.service .chips button[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--ink)}
+.blue{position:relative;aspect-ratio:2/1;margin-bottom:18px}
+.blue svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;vector-effect:non-scaling-stroke}
+.blue g[data-z]{transition:stroke .25s,fill .25s}
+.blue g[data-z].on{stroke:var(--beam);stroke-width:4;fill:rgba(255,217,90,.18)}
+.spot{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:var(--cobalt-deep);font-weight:700;font-size:20px;line-height:1;box-shadow:0 0 0 6px rgba(255,255,255,.18);transition:background .2s,box-shadow .2s}
+.spot:hover{box-shadow:0 0 0 10px rgba(255,255,255,.22)}
+.spot[aria-pressed="true"]{background:var(--beam);box-shadow:0 0 0 8px rgba(255,217,90,.3)}
+#works{margin-top:20px}
+#works label{display:flex;gap:14px;align-items:center;padding:15px 0;border-top:1px solid rgba(255,255,255,.2);cursor:pointer}
+#works input{width:20px;height:20px;flex:none;accent-color:var(--beam)}
+#works span{flex:1}
+#works small{display:block;color:#aebbe8;font-size:13px}
+#works b{white-space:nowrap}
+.panel{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(20px,2.4vw,30px)}
+.estimate{position:sticky;top:82px}
+.lines{list-style:none;margin:14px 0}
+.lines li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.lines li span:first-child{flex:1}
+.lines li span{white-space:normal}
+.lines li b{white-space:nowrap}
+.lines button{color:var(--steel);font-size:13px;text-decoration:underline;padding:0 2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:14px}
+.total b{font:800 46px/1 var(--display);white-space:nowrap}
+.note{font-size:13px;color:var(--steel);margin:8px 0 18px}
+.field label{display:block;font-size:13px;color:var(--steel);margin-bottom:4px}
+.field input,.field select{width:100%;min-width:0;height:48px;padding:0 12px;margin-bottom:12px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.panel .btn-main,form .btn-main{width:100%}
+.error{color:#a82a12;font-size:14px;min-height:1.6em;margin-top:8px}
+.done{display:none}.sent .fields{display:none}.sent .done{display:block}
+.done p{margin:12px 0}
+.shots{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:clamp(48px,6vw,88px)}
+.shots figure .ph{aspect-ratio:4/3;border-radius:6px}
+.shots figcaption{margin-top:10px;font-size:14px;color:#c3cdf2}
+
+/* проверка */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px);align-items:center;background:#fff}
+.check ol{list-style:none;counter-reset:s;margin-top:36px}
+.check li{counter-increment:s;display:grid;grid-template-columns:62px 1fr;padding:20px 0;border-top:1px solid var(--line)}
+.check li::before{content:counter(s);font:italic 800 52px/.9 var(--display);color:var(--cobalt)}
+.check strong{display:block;font-size:18px}
+.check li span{color:var(--steel)}
+.check>.ph{aspect-ratio:4/5;border-radius:6px}
+
+/* кредит */
+.credit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px}
+.credit .panel{padding:clamp(20px,3vw,38px)}
+.credit .range{margin-bottom:20px}
+.result{background:var(--night);color:#fff;border-radius:6px;padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.result .big{font:800 clamp(64px,7.4vw,124px)/1 var(--display);margin:8px 0 20px;color:var(--beam);white-space:nowrap}
+.result dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18);font-size:15px}
+.result dd{font-weight:700;white-space:nowrap}
+.result small{margin-top:18px;color:#a5adbf;font-size:13px}
+
+/* запись и подвал */
+.visit>*,.check>*,.credit>*{min-width:0}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);background:var(--cobalt);color:#fff;align-items:start}
+.visit>div>p{margin-top:22px;max-width:44ch;color:#dbe2ff}
+footer{background:var(--night);color:#fff;padding:clamp(56px,7vw,96px) var(--pad) 30px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.foot h2{font-style:italic}
+.foot h3{margin-bottom:12px;color:var(--beam);font-size:30px}
+.foot p{color:#c5cbd8}
+.demo{margin-top:60px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;color:#9aa2b4}
+
+@media (max-width:1100px){
+  .cars{grid-template-columns:1fr 1fr}
+  .shop,.credit{grid-template-columns:minmax(0,1fr)}
+  .estimate{position:static}
+}
+@media (max-width:1000px){
+  nav,header>.btn{display:none}
+  .burger{display:block}
+  .menu-open header{background:transparent}
+  .menu-open nav{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;position:fixed;inset:0;background:var(--night);font:800 48px/1.1 var(--display);text-transform:uppercase}
+  .check,.visit{grid-template-columns:minmax(0,1fr)}
+  .check>.ph{aspect-ratio:4/3}
+  .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .cars,.dl{grid-template-columns:1fr}
+  .paths{grid-template-columns:1fr}
+  .paths a{padding-block:15px}
+  .shots{grid-template-columns:1fr}
+  .filters{padding:14px}
+  .filters select{width:100%}
+  .spot{width:30px;height:30px;font-size:17px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+  .cmpbar{width:calc(100% - 20px);justify-content:space-between;gap:8px;padding:10px 10px 10px 14px}
+}
+@media (max-width:360px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#home">Вираж</a>
+  <nav id="nav" aria-label="Основное меню">
+    <a href="#catalog">Автомобили</a><a href="#service">Сервис</a><a href="#check">Проверка</a><a href="#credit">Кредит и трейд-ин</a><a href="#visit">Контакты</a>
+  </nav>
+  <a class="btn btn-light" href="#visit">Записаться на осмотр</a>
+  <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <div class="ph"><img data-id="1617814086906-d847a8bc6fca" data-w="2200" alt="Два чёрных спорткара у воды" fetchpriority="high"></div>
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1>Спорткары и премиальные автомобили</h1>
+    <p>Подберём машину, а потом будем обслуживать её в собственном сервисе.</p>
+  </div>
+  <div class="paths">
+    <a href="#catalog"><span><b>Купить автомобиль</b><small>Спорткары, купе, седаны и внедорожники</small></span><i>Смотреть машины</i></a>
+    <a href="#service"><span><b>Сервис и детейлинг</b><small>Ремонт, обслуживание и уход за кузовом</small></span><i>Рассчитать работы</i></a>
+  </div>
+</div>
+
+<section id="catalog">
+  <div class="head">
+    <h2>Автомобили в салоне</h2>
+    <p>Отметьте две или три машины, чтобы сравнить их характеристики рядом.</p>
+  </div>
+  <div class="filters">
+    <div class="chips" id="types" role="group" aria-label="Тип автомобиля"></div>
+    <div class="range"><label for="maxPrice"><span>Цена до</span><b id="maxPriceOut"></b></label><input type="range" id="maxPrice" min="6000000" max="40000000" step="500000" value="40000000"></div>
+    <select id="sort" aria-label="Сортировка"><option value="down">Сначала дороже</option><option value="up">Сначала дешевле</option><option value="power">По мощности</option><option value="year">Сначала новее</option></select>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="cars" id="cars"></div>
+</section>
+
+<section class="service" id="service">
+  <div class="head">
+    <h2>Сервис без догадок</h2>
+    <p>Выберите тип машины, нажмите на узел на схеме и отметьте работы. Предварительная стоимость появится сразу.</p>
+  </div>
+  <div class="shop">
+    <div>
+      <div class="klass chips" id="klass" role="group" aria-label="Тип вашей машины"><span>Ваша машина</span></div>
+      <div class="blue" id="blue">
+        <svg viewBox="0 0 800 400" aria-hidden="true">
+          <g data-z="suspension"><rect x="160" y="46" width="118" height="52" rx="14"/><rect x="160" y="302" width="118" height="52" rx="14"/><rect x="556" y="42" width="128" height="58" rx="14"/><rect x="556" y="300" width="128" height="58" rx="14"/><path d="M219 98V122M219 278V302M620 100V300"/></g>
+          <g data-z="body"><path d="M62 200C62 128 86 98 176 90C300 80 330 92 420 92S560 78 640 86C724 94 752 130 752 200S724 306 640 314C560 322 510 308 420 308S300 320 176 310C86 302 62 272 62 200Z"/><path d="M318 88L330 62H350L346 90M318 312L330 338H350L346 310"/></g>
+          <g data-z="engine"><rect x="122" y="138" width="146" height="124" rx="12"/><path d="M146 160H244M146 180H244M146 200H244M146 220H244M146 240H244"/></g>
+          <g data-z="interior"><path d="M298 124Q276 200 298 276L366 258V142ZM568 134L526 146V254L568 266Q590 200 568 134Z"/><rect x="384" y="134" width="54" height="50" rx="14"/><rect x="384" y="216" width="54" height="50" rx="14"/><rect x="462" y="140" width="40" height="120" rx="14"/><circle cx="364" cy="170" r="17"/></g>
+          <g data-z="brakes"><circle cx="219" cy="72" r="17"/><circle cx="219" cy="328" r="17"/><circle cx="620" cy="71" r="19"/><circle cx="620" cy="329" r="19"/></g>
+          <g data-z="electric"><path d="M74 148Q80 116 112 108L122 122Q94 134 90 156ZM74 252Q80 284 112 292L122 278Q94 266 90 244ZM740 148L724 130V172ZM740 252L724 270V228Z"/><path d="M96 154V246" stroke-dasharray="7 7"/></g>
+        </svg>
+      </div>
+      <div class="chips" id="zones" role="group" aria-label="Узел автомобиля"></div>
+      <div id="works"></div>
+    </div>
+    <form class="panel estimate" id="serviceForm" novalidate>
+      <div class="fields">
+        <h3>Ваш заказ</h3>
+        <ul class="lines" id="lines"></ul>
+        <div class="total"><span>Работы от</span><b id="total">0 ₽</b></div>
+        <p class="note" id="duration"></p>
+        <div class="two">
+          <div class="field"><label for="sDate">Дата</label><input type="date" id="sDate"></div>
+          <div class="field"><label for="sTime">Время</label><select id="sTime"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select></div>
+        </div>
+        <div class="field"><label for="sName">Ваше имя</label><input id="sName" autocomplete="off"></div>
+        <div class="field"><label for="sPhone">Телефон</label><input id="sPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="off"></div>
+        <button class="btn btn-main" type="submit">Записаться в сервис</button>
+        <p class="error" role="alert"></p>
+      </div>
+      <div class="done" aria-live="polite">
+        <h3 tabindex="-1">Так выглядит подтверждение</h3>
+        <p class="done-text"></p>
+        <p class="note">Это демонстрационный сайт: заявка никуда не отправлена и не сохранена.</p>
+        <button class="btn again" type="button">Изменить заказ</button>
+      </div>
+    </form>
+  </div>
+  <div class="shots">
+    <figure><div class="ph"><img data-id="1727893119356-1702fe921cf9" data-w="1200" alt="Механики работают в светлой мастерской" loading="lazy"></div><figcaption>Ремонт и обслуживание</figcaption></figure>
+    <figure><div class="ph"><img data-id="1625047509248-ec889cbff17f" data-w="800" alt="Механик осматривает двигатель" loading="lazy"></div><figcaption>Диагностика двигателя</figcaption></figure>
+    <figure><div class="ph"><img data-id="1780558852670-3f49298ecc1f" data-w="800" alt="Полировка синего капота машинкой" loading="lazy"></div><figcaption>Полировка и защита кузова</figcaption></figure>
+  </div>
+</section>
+
+<section class="check" id="check">
+  <div>
+    <h2>Проверяем до продажи</h2>
+    <ol>
+      <li><div><strong>Документы</strong><span>Изучаем историю владения, ограничения и сервисные записи.</span></div></li>
+      <li><div><strong>Кузов</strong><span>Измеряем толщину покрытия и осматриваем машину на подъёмнике.</span></div></li>
+      <li><div><strong>Техника</strong><span>Проводим диагностику двигателя, коробки, подвески и электроники.</span></div></li>
+      <li><div><strong>Поездка</strong><span>Проверяем машину в движении и показываем вам отчёт об осмотре.</span></div></li>
+    </ol>
+  </div>
+  <div class="ph"><img data-id="1788178243401-854e12eeb8b1" data-w="1100" alt="Спорткар и внедорожники в светлом салоне" loading="lazy"></div>
+</section>
+
+<section id="credit">
+  <div class="head">
+    <h2>Кредит и трейд-ин</h2>
+    <p>Выберите машину и укажите свои условия. Если сдаёте старый автомобиль, впишите ожидаемую сумму за него.</p>
+  </div>
+  <div class="credit">
+    <div class="panel">
+      <div class="field"><label for="cCar">Автомобиль</label><select id="cCar"></select></div>
+      <div class="range"><label for="cDown"><span>Первый взнос деньгами</span><b id="cDownOut"></b></label><input type="range" id="cDown" min="0" max="90" step="5" value="30"></div>
+      <div class="range"><label for="cTerm"><span>Срок</span><b id="cTermOut"></b></label><input type="range" id="cTerm" min="12" max="84" step="6" value="60"></div>
+      <div class="two">
+        <div class="field"><label for="cTrade">Ваша машина в трейд-ин, ₽</label><input id="cTrade" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="cRate">Ставка для примера, % годовых</label><input id="cRate" inputmode="decimal" value="20"></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <span>Платёж в месяц</span>
+      <div class="big" id="cPay"></div>
+      <dl>
+        <div><dt>Цена автомобиля</dt><dd id="cPrice"></dd></div>
+        <div><dt>Взнос и трейд-ин</dt><dd id="cPaid"></dd></div>
+        <div><dt>Сумма кредита</dt><dd id="cLoan"></dd></div>
+        <div><dt>Переплата</dt><dd id="cOver"></dd></div>
+      </dl>
+      <small>Примерный расчёт равными платежами без страховок и комиссий. Это не предложение банка и не оферта.</small>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>Приезжайте посмотреть</h2>
+    <p>Выберите машину и удобное время. Её подготовят к осмотру до вашего приезда. Возможность тест-драйва уточняет менеджер.</p>
+  </div>
+  <form class="panel" id="visitForm" novalidate>
+    <div class="fields">
+      <div class="field"><label for="vCar">Автомобиль</label><select id="vCar"></select></div>
+      <div class="two">
+        <div class="field"><label for="vDate">Дата</label><input type="date" id="vDate"></div>
+        <div class="field"><label for="vTime">Время</label><select id="vTime"><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option><option>19:00</option></select></div>
+      </div>
+      <div class="field"><label for="vName">Ваше имя</label><input id="vName" autocomplete="off"></div>
+      <div class="field"><label for="vPhone">Телефон</label><input id="vPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="off"></div>
+      <button class="btn btn-main" type="submit">Записаться на осмотр</button>
+      <p class="error" role="alert"></p>
+    </div>
+    <div class="done" aria-live="polite">
+      <h3 tabindex="-1">Так выглядит подтверждение</h3>
+      <p class="done-text"></p>
+      <p class="note">Это демонстрационный сайт: заявка никуда не отправлена и не сохранена.</p>
+      <button class="btn again" type="button">Изменить запись</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <h2>Вираж</h2>
+    <div><h3>Салон и сервис</h3><p>г. Примерный, ул. Примерная, 1<br>Салон ежедневно с 10:00 до 21:00<br>Сервис ежедневно с 9:00 до 20:00</p></div>
+    <div><h3>Связь</h3><p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p></div>
+  </div>
+  <p class="demo">Демонстрационный проект. Автосалон «Вираж», его контакты, наличие машин, их годы, пробеги, характеристики, цены, услуги и сроки приведены для примера и не являются предложением. Названия марок и моделей принадлежат их правообладателям, сайт с ними не связан. Фотографии с Unsplash не изображают конкретные автомобили в продаже.</p>
+</footer>
+
+<div class="cmpbar" id="cmpbar"><span id="cmpText" aria-live="polite"></span><div><button class="btn btn-light" type="button" id="cmpClear">Сбросить</button> <button class="btn btn-main" type="button" id="cmpOpen">Сравнить</button></div></div>
+
+<dialog id="carDlg" aria-labelledby="dName">
+  <button class="close" type="button">Закрыть</button>
+  <div class="ph"><img id="dImg" alt=""></div>
+  <div class="dlg-body">
+    <h3 id="dName"></h3><p class="meta" id="dMeta"></p>
+    <dl class="dl" id="dList"></dl>
+    <p class="price" id="dPrice"></p>
+    <div class="dlg-actions"><button class="btn btn-main" type="button" id="dVisit">Записаться на осмотр</button><button class="btn" type="button" id="dCredit">Рассчитать кредит</button></div>
+  </div>
+</dialog>
+<dialog id="cmpDlg" aria-label="Сравнение автомобилей">
+  <button class="close" type="button">Закрыть</button>
+  <div class="dlg-body"><h3>Сравнение</h3><div class="table-wrap" id="cmpTable"></div></div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+const num = n => n.toLocaleString('ru-RU');
+
+/* ФОТО: чтобы заменить, поставьте в data-id или в список CARS прямую ссылку https://… или путь к своему файлу */
+const src = (id, w) => /[\/.]/.test(id) ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=78`;
+function load(img, id, w){
+  img.onerror = () => img.classList.add('failed');
+  img.onload = () => img.classList.remove('failed');
+  img.src = src(id, w);
+}
+$$('img[data-id]').forEach(i => load(i, i.dataset.id, i.dataset.w));
+
+/* АВТОМОБИЛИ: меняются здесь */
+const CARS = [
+  {id:'ferrari',name:'Ferrari 458 Italia',type:'sport',year:2015,km:14200,hp:570,acc:3.4,engine:'V8, 4,5 л',drive:'задний',price:24900000,photo:'1615839399574-c842427f9862'},
+  {id:'aventador',name:'Lamborghini Aventador',type:'sport',year:2016,km:11800,hp:700,acc:2.9,engine:'V12, 6,5 л',drive:'полный',price:39500000,photo:'1622046120199-32f27980473d'},
+  {id:'r8',name:'Audi R8',type:'sport',year:2018,km:19600,hp:540,acc:3.5,engine:'V10, 5,2 л',drive:'полный',price:15700000,photo:'1611740801135-00c6dd101c34'},
+  {id:'amggt',name:'Mercedes-AMG GT',type:'sport',year:2019,km:23400,hp:522,acc:3.8,engine:'V8, 4,0 л',drive:'задний',price:13900000,photo:'1617814065893-00757125efab'},
+  {id:'m3',name:'BMW M3',type:'coupe',year:2018,km:41000,hp:431,acc:4.1,engine:'3,0 л, турбо',drive:'задний',price:6400000,photo:'1600268330186-76564be81357'},
+  {id:'m2',name:'BMW M2',type:'coupe',year:2019,km:28500,hp:370,acc:4.3,engine:'3,0 л, турбо',drive:'задний',price:6000000,photo:'1576289681078-d32a1bdcf9b5'},
+  {id:'cls',name:'Mercedes-AMG CLS 53',type:'coupe',year:2020,km:33000,hp:435,acc:4.5,engine:'3,0 л, турбо',drive:'полный',price:8300000,photo:'1596321687344-547d323f094a'},
+  {id:'gclass',name:'Mercedes-Benz G-Class',type:'suv',year:2021,km:24000,hp:422,acc:5.9,engine:'V8, 4,0 л',drive:'полный',price:18900000,photo:'1634636208509-63bcd2a1b13f'},
+  {id:'rr',name:'Range Rover',type:'suv',year:2022,km:21000,hp:350,acc:6.1,engine:'3,0 л, дизель',drive:'полный',price:14500000,photo:'1671877393819-5e79b7f5bef9'}
+];
+const TYPES = {all:'Все',sport:'Спорткары',coupe:'Купе и седаны',suv:'Внедорожники'};
+const byId = id => CARS.find(c => c.id === id);
+
+/* шапка и мобильное меню */
+const header = $('#top'), burger = $('.burger');
+const onScroll = () => header.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+function setMenu(open){
+  document.body.classList.toggle('menu-open', open);
+  if(open) header.classList.remove('solid'); else onScroll();
+  document.body.style.overflow = open ? 'hidden' : '';
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+}
+burger.onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+$$('#nav a').forEach(a => a.onclick = () => setMenu(false));
+addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
+matchMedia('(min-width:1001px)').addEventListener('change', () => setMenu(false));
+
+/* луч света за курсором */
+const hero = $('#home');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect();
+  hero.style.setProperty('--mx', e.clientX - r.left + 'px'); hero.style.setProperty('--my', e.clientY - r.top + 'px');
+});
+
+/* крупный текст уменьшается, если не помещается в строку */
+function fitText(){
+  $$('h1,h2,.result .big').forEach(el => {
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollWidth > el.clientWidth + 1 && size > 26){ size -= 2; el.style.fontSize = size + 'px'; }
+  });
+}
+addEventListener('resize', fitText);
+if(document.fonts){ document.fonts.ready.then(fitText); document.fonts.addEventListener('loadingdone', fitText); }
+
+/* выбор в группе кнопок */
+function chips(box, entries, current, onPick){
+  entries.forEach(([key,label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.key = key;
+    b.setAttribute('aria-pressed', key === current);
+    b.onclick = () => { box.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); onPick(key); };
+    box.append(b);
+  });
+}
+
+/* каталог */
+let type = 'all'; const picked = new Set();
+const carsEl = $('#cars'), maxEl = $('#maxPrice');
+const cards = new Map(CARS.map(c => {
+  const el = document.createElement('article'); el.className = 'car';
+  el.innerHTML = `<button type="button" class="ph" aria-label="Подробнее о ${c.name}"><img alt="${c.name}: фото для примера" loading="lazy"></button>
+  <div class="car-body"><h3>${c.name}</h3><p class="meta">${c.year} год, пробег ${num(c.km)} км</p>
+  <ul class="specs"><li><b>${c.hp}</b>л. с.</li><li><b>${String(c.acc).replace('.',',')} с</b>до 100 км/ч</li><li><b>${c.drive}</b>привод</li></ul>
+  <p class="price">${rub(c.price)}</p>
+  <div class="car-actions"><button type="button" class="btn more">Подробнее</button><label class="cmp"><input type="checkbox"> Сравнить</label></div></div>`;
+  load(el.querySelector('img'), c.photo, 900);
+  el.querySelector('.ph').onclick = el.querySelector('.more').onclick = () => openCar(c);
+  el.querySelector('input').onchange = e => {
+    if(e.target.checked && picked.size >= 3){ e.target.checked = false; return compareBar('Можно сравнить не больше трёх машин'); }
+    e.target.checked ? picked.add(c.id) : picked.delete(c.id); compareBar();
+  };
+  return [c.id, el];
+}));
+function render(){
+  const max = +maxEl.value, sort = $('#sort').value;
+  $('#maxPriceOut').textContent = rub(max);
+  const list = CARS.filter(c => (type === 'all' || c.type === type) && c.price <= max)
+    .sort((a,b) => sort === 'up' ? a.price - b.price : sort === 'power' ? b.hp - a.hp : sort === 'year' ? b.year - a.year : b.price - a.price);
+  carsEl.replaceChildren(...list.map(c => cards.get(c.id)));
+  if(!list.length){
+    const e = document.createElement('div'); e.className = 'empty';
+    e.innerHTML = '<p>С такими условиями машин нет. Поднимите максимальную цену или выберите другой тип.</p><button type="button" class="btn">Показать все машины</button>';
+    e.querySelector('button').onclick = () => { maxEl.value = maxEl.max; $('#types button').click(); };
+    carsEl.append(e);
+  }
+  $('#count').textContent = `Показано машин: ${list.length} из ${CARS.length}`;
+}
+chips($('#types'), Object.entries(TYPES), 'all', k => { type = k; render(); });
+maxEl.oninput = render; $('#sort').onchange = render;
+
+/* сравнение */
+function compareBar(warning){
+  $('#cmpbar').classList.toggle('show', picked.size > 0);
+  $('#cmpText').textContent = warning || (picked.size < 2 ? 'Выберите ещё одну машину' : `Выбрано машин: ${picked.size}`);
+  $('#cmpOpen').disabled = picked.size < 2; $('#cmpOpen').style.opacity = picked.size < 2 ? .4 : 1;
+}
+$('#cmpClear').onclick = () => { picked.clear(); cards.forEach(el => el.querySelector('input').checked = false); compareBar(); };
+$('#cmpOpen').onclick = () => {
+  const list = [...picked].map(byId);
+  const rows = [['Цена', c => c.price, rub, Math.min], ['Год', c => c.year, String, Math.max], ['Пробег', c => c.km, v => num(v)+' км', Math.min],
+    ['Мощность', c => c.hp, v => v+' л. с.', Math.max], ['До 100 км/ч', c => c.acc, v => String(v).replace('.',',')+' с', Math.min],
+    ['Двигатель', c => c.engine, String], ['Привод', c => c.drive, String]];
+  $('#cmpTable').innerHTML = `<table><thead><tr><td></td>${list.map(c => `<th scope="col">${c.name}</th>`).join('')}</tr></thead><tbody>${rows.map(([name,get,fmt,best]) => {
+    const top = best && best(...list.map(get)), same = list.every(c => get(c) === get(list[0]));
+    return `<tr><th scope="row">${name}</th>${list.map(c => `<td class="${best && !same && get(c) === top ? 'best' : ''}">${fmt(get(c))}</td>`).join('')}</tr>`;
+  }).join('')}</tbody></table><p class="note">Синим выделено самое выгодное значение в строке: ниже цена и пробег, новее год, выше мощность, быстрее разгон.</p>`;
+  $('#cmpDlg').showModal();
+};
+
+/* карточка машины */
+let current;
+function openCar(c){
+  current = c;
+  const img = $('#dImg'); img.alt = c.name + ': фото для примера'; img.classList.remove('failed'); load(img, c.photo, 1600);
+  $('#dName').textContent = c.name; $('#dMeta').textContent = TYPES[c.type]; $('#dPrice').textContent = rub(c.price);
+  $('#dList').innerHTML = [['Год выпуска',c.year],['Пробег',num(c.km)+' км'],['Двигатель',c.engine],['Мощность',c.hp+' л. с.'],['Разгон до 100 км/ч',String(c.acc).replace('.',',')+' с'],['Привод',c.drive]]
+    .map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('#carDlg').showModal(); $('#carDlg').scrollTop = 0;
+}
+$$('dialog').forEach(d => { d.querySelector('.close').onclick = () => d.close(); d.onclick = e => { if(e.target === d) d.close(); }; });
+function jump(select, section){ $('#carDlg').close(); select.value = current.id; select.dispatchEvent(new Event('change')); setTimeout(() => $(section).scrollIntoView(), 30); }
+$('#dVisit').onclick = () => jump($('#vCar'), '#visit');
+$('#dCredit').onclick = () => jump($('#cCar'), '#credit');
+CARS.forEach(c => { $('#cCar').add(new Option(`${c.name}, ${rub(c.price)}`, c.id)); $('#vCar').add(new Option(c.name, c.id)); });
+
+/* сервис: ЦЕНЫ меняются здесь. [название, цена работы, часы] */
+const ZONES = {
+  engine:{label:'Двигатель', at:[24,50], works:[['Компьютерная диагностика двигателя',3500,1],['Замена масла и фильтров',8900,1],['Замена свечей зажигания',7500,2]]},
+  brakes:{label:'Тормоза', at:[27.4,18], works:[['Замена передних колодок',6500,1.5],['Замена дисков и колодок',14900,3],['Замена тормозной жидкости',4500,1]]},
+  suspension:{label:'Подвеска и колёса', at:[77.5,82], works:[['Диагностика подвески',3000,1],['Сход-развал',6000,1],['Шиномонтаж и балансировка четырёх колёс',7000,1.5]]},
+  body:{label:'Кузов', at:[62,22], works:[['Полировка кузова',25000,8],['Керамическое покрытие',55000,16],['Защитная плёнка на переднюю часть',68000,24],['Ремонт и покраска одной детали',22000,16]]},
+  interior:{label:'Салон', at:[58,50], works:[['Химчистка салона',18000,8],['Уход за кожей',7500,3]]},
+  electric:{label:'Электрика и свет', at:[11.5,33], works:[['Диагностика электрики',4000,1.5],['Замена аккумулятора',2500,.5],['Полировка фар',4500,1]]}
+};
+const KLASS = {coupe:['Купе или седан',1], suv:['Внедорожник',1.15], sport:['Спорткар',1.4]};
+let zone = 'engine', klass = 'coupe'; const order = new Set();
+const price = base => Math.round(base * KLASS[klass][1] / 100) * 100;
+const work = key => { const [z,i] = key.split(':'); return ZONES[z].works[+i]; };
+const form = $('#serviceForm');
+function setZone(z){
+  zone = z;
+  $$('#zones button,.spot').forEach(b => b.setAttribute('aria-pressed', b.dataset.key === z));
+  $$('.blue g[data-z]').forEach(g => g.classList.toggle('on', g.dataset.z === z));
+  /* выбранный узел рисуется поверх остальных */
+  const g = $(`.blue g[data-z="${z}"]`); g.parentNode.append(g);
+  works();
+}
+function works(){
+  $('#works').replaceChildren(...ZONES[zone].works.map((w,i) => {
+    const key = zone+':'+i, l = document.createElement('label');
+    l.innerHTML = `<input type="checkbox" ${order.has(key)?'checked':''}><span>${w[0]}<small>около ${String(w[2]).replace('.',',')} ч</small></span><b>от ${rub(price(w[1]))}</b>`;
+    l.querySelector('input').onchange = e => { e.target.checked ? order.add(key) : order.delete(key); estimate(); };
+    return l;
+  }));
+}
+function plural(n, a, b, c){ const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; }
+const sum = () => [...order].reduce((a,k) => a + price(work(k)[1]), 0);
+function estimate(){
+  reset(form);
+  const lines = $('#lines');
+  lines.replaceChildren(...[...order].map(k => {
+    const w = work(k), li = document.createElement('li');
+    li.innerHTML = `<span>${w[0]}<br><button type="button" aria-label="Убрать: ${w[0]}">Убрать</button></span><b>${rub(price(w[1]))}</b>`;
+    li.querySelector('button').onclick = () => { order.delete(k); works(); estimate(); };
+    return li;
+  }));
+  if(!order.size) lines.innerHTML = '<li><span>Пока пусто. Отметьте работы слева или выше.</span></li>';
+  $('#total').textContent = rub(sum());
+  const hrs = [...order].reduce((a,k) => a + work(k)[2], 0), days = Math.ceil(hrs / 8);
+  $('#duration').textContent = !hrs ? 'Цены за работу. Запчасти и материалы считаются отдельно.'
+    : `${hrs <= 8 ? 'Займёт около ' + String(hrs).replace('.',',') + ' ч.' : 'Займёт около ' + days + ' ' + plural(days,'рабочего дня','рабочих дней','рабочих дней') + '.'} Запчасти и материалы отдельно, точная цена после осмотра.`;
+}
+Object.entries(ZONES).forEach(([key,z]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'spot'; b.dataset.key = key;
+  b.textContent = '+'; b.setAttribute('aria-label', z.label); b.title = z.label;
+  b.style.left = z.at[0] + '%'; b.style.top = z.at[1] + '%'; b.onclick = () => setZone(key); $('#blue').append(b);
+});
+chips($('#zones'), Object.entries(ZONES).map(([k,z]) => [k,z.label]), zone, setZone);
+chips($('#klass'), Object.entries(KLASS).map(([k,v]) => [k,v[0]]), klass, k => { klass = k; works(); estimate(); });
+
+/* кредит */
+function credit(){
+  const c = byId($('#cCar').value), share = +$('#cDown').value, months = +$('#cTerm').value;
+  const down = c.price * share / 100;
+  const trade = +$('#cTrade').value.replace(/\D/g,'') || 0;
+  const rate = Math.min(100, Math.max(0, parseFloat($('#cRate').value.replace(',','.')) || 0));
+  const loan = Math.max(0, c.price - down - trade), r = rate / 1200;
+  const pay = !loan ? 0 : r ? loan * r / (1 - Math.pow(1 + r, -months)) : loan / months;
+  $('#cDownOut').textContent = `${rub(down)} (${share} %)`;
+  $('#cTermOut').textContent = `${months} ${plural(months,'месяц','месяца','месяцев')}`;
+  $('#cPay').textContent = rub(pay); $('#cPrice').textContent = rub(c.price);
+  $('#cPaid').textContent = rub(Math.min(c.price, down + trade)); $('#cLoan').textContent = rub(loan);
+  $('#cOver').textContent = rub(Math.max(0, pay * months - loan));
+  fitText();
+}
+['cCar','cDown','cTerm','cRate'].forEach(id => { $('#'+id).oninput = $('#'+id).onchange = credit; });
+$('#cTrade').oninput = e => { const d = e.target.value.replace(/\D/g,'').slice(0,9); e.target.value = d ? num(+d) : ''; credit(); };
+
+/* формы */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+['sDate','vDate'].forEach(id => { const e = $('#'+id); e.min = iso(new Date()); e.value = iso(tomorrow); });
+const nice = s => new Date(s+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+function reset(f){ f.classList.remove('sent'); f.querySelector('.error').textContent = ''; }
+$$('input[type=tel]').forEach(el => el.addEventListener('input', e => {
+  if(e.inputType && e.inputType.startsWith('delete')) return;
+  let d = el.value.replace(/\D/g,'');
+  if(!d){ el.value = ''; return; }
+  if(d[0] === '8' || d[0] === '7') d = d.slice(1);
+  d = d.slice(0,10);
+  let out = '+7';
+  if(d.length) out += ' (' + d.slice(0,3);
+  if(d.length > 3) out += ') ' + d.slice(3,6);
+  if(d.length > 6) out += '-' + d.slice(6,8);
+  if(d.length > 8) out += '-' + d.slice(8);
+  el.value = out;
+}));
+function handle(f, p, extra, text){
+  f.onsubmit = e => {
+    e.preventDefault();
+    const date = $('#'+p+'Date'), name = $('#'+p+'Name').value.trim(), digits = $('#'+p+'Phone').value.replace(/\D/g,'');
+    const msg = extra() || (!date.value || date.value < date.min ? 'Выберите сегодняшнюю или будущую дату.'
+      : !name ? 'Введите имя.' : digits.length !== 11 ? 'Введите телефон полностью: 11 цифр.' : '');
+    f.querySelector('.error').textContent = msg; if(msg) return;
+    f.querySelector('.done-text').textContent = text(name, `${nice(date.value)} в ${$('#'+p+'Time').value}`);
+    f.classList.add('sent'); f.querySelector('.done h3').focus();
+  };
+  f.querySelector('.again').onclick = () => reset(f);
+}
+handle(form, 's', () => order.size ? '' : 'Отметьте хотя бы одну работу.',
+  (n, when) => `${n}, запись в сервис на ${when}. ${KLASS[klass][0]}. Работы: ${[...order].map(k => work(k)[0].toLowerCase()).join(', ')}. Предварительно от ${rub(sum())}.`);
+handle($('#visitForm'), 'v', () => '', (n, when) => `${n}, осмотр ${byId($('#vCar').value).name} ${when}.`);
+$('#vCar').onchange = () => reset($('#visitForm'));
+
+render(); compareBar(); estimate(); setZone(zone); credit();
+</script>
+</body>
+</html>
